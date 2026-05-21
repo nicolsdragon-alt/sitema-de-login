@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebOS - Simulador de Sistema Operacional</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- TELA DE LOGIN -->
+    <div id="login-screen" class="screen">
+        <div class="login-box">
+            <div class="avatar">👤</div>
+            <h2>Bem-vindo ao WebOS</h2>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Usuário (admin)" required autocomplete="off">
+                <input type="password" id="password" placeholder="Senha (1234)" required>
+                <button type="submit">Entrar</button>
+            </form>
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- ÁREA DE TRABALHO -->
+    <div id="desktop-screen" class="screen hidden">
+        <!-- Barra de Tarefas Superior -->
+        <header class="top-bar">
+            <div class="left-menu">
+                <button id="start-btn"> WebOS</button>
+            </div>
+            <div id="clock" class="clock">00:00:00</div>
+        </header>
+
+        <!-- Ícones do Desktop -->
+        <main class="desktop-area">
+            <div class="desktop-icon" id="icon-notes">
+                <div class="icon">📝</div>
+                <span class="icon-label">Bloco de Notas</span>
+            </div>
+        </main>
+
+        <!-- JANELA: BLOCO DE NOTAS -->
+        <div id="window-notes" class="window hidden">
+            <div class="window-header" id="window-notes-header">
+                <span class="window-title">📝 Bloco de Notas</span>
+                <div class="window-controls">
+                    <button class="win-btn close-btn" id="close-notes">✕</button>
+                </div>
+            </div>
+            <div class="window-content">
+                <textarea id="notes-textarea" placeholder="Digite suas notas aqui... Elas são salvas automaticamente!"></textarea>
+            </div>
+        </div>
+
+        <!-- Barra de Tarefas Inferior (Dock) -->
+        <footer class="dock">
+            <button id="logout-btn" title="Deslogar">🔴 Desligar</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
